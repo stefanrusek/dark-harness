@@ -35,6 +35,7 @@ This is exactly what `dh init` writes:
       "provider": "bedrock",
       "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
     },
+    { "name": "ergo", "provider": "bedrock", "model": "us.amazon.ergo-1.0" },
     { "name": "gemma4", "provider": "mantle-openai", "model": "google.gemma-4-31b" },
     {
       "name": "haiku-mantle",
