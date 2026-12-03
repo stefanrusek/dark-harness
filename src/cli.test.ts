@@ -3340,6 +3340,16 @@ describe("main — dh init", () => {
     expect(local.baseURL).toBe("$(LOCAL_AI_PROVIDER)");
   });
 
+  test("scaffolds the ergo Bedrock model entry", () => {
+    const parsed = JSON.parse(SAMPLE_DH_JSON);
+    const ergo = parsed.models.find((m: { name: string }) => m.name === "ergo");
+    expect(ergo).toEqual({
+      name: "ergo",
+      provider: "bedrock",
+      model: "us.amazon.ergo-1.0",
+    });
+  });
+
   test("refuses to overwrite an existing config file", async () => {
     const io = fakeIo();
     const target = join(dir, "dh.json");
