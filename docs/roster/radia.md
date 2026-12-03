@@ -469,7 +469,7 @@ was needed. My whole slice:
 - `LogMessageEvent.partial?: true` in `src/contracts/log.ts` (D5): additive/optional, set
   only on a mid-turn-error/stop's accumulated partial text. Same tolerance contract as every
   other optional field in that file.
-- A sizing note on `tracking/DH-0012-unbounded-memory-growth-across-harness.md` (D8): once
+- A sizing note on `tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md` (D8): once
   streaming lands, `EventBuffer`'s 1000-event count cap represents far less wall-clock
   history than before (one turn can now be 50-1000 events instead of 1) — flagged for
   DH-0012's own implementer to size the count cap accordingly (or lean on the byte cap as

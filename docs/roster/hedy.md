@@ -229,7 +229,7 @@ request to Prompt, not e2e); multi-turn second-`send_message` e2e coverage (open
 
 ### 2026-07-15 — Round 7 (fresh process again): closed DH-0006, plain multi-turn conversation e2e coverage
 
-Came online fresh to work `tracking/DH-0006-e2e-multiturn-conversation-coverage.md` (already
+Came online fresh to work `tracking/archive/DH-0006-e2e-multiturn-conversation-coverage.md` (already
 `status: implementing`) — the oldest open thread this domain has carried, flagged every
 round since Round 1. Full detail in `docs/handoffs/e2e.md`'s Round 7 entry.
 

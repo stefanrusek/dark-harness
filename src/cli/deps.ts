@@ -145,7 +145,7 @@ export interface CliDeps {
   }) => WebUiHandleLike;
   io: CliIo;
   /**
-   * DH-0011 fix (tracking/DH-0011-no-signal-handling-or-process-group-reaping.md): grepping
+   * DH-0011 fix (tracking/archive/DH-0011-no-signal-handling-or-process-group-reaping.md): grepping
    * the whole codebase for SIGTERM/SIGINT/process.on used to return nothing — the canonical
    * dark-factory deployment (a container, per HANDOFF.md §1/§11) receives SIGTERM on
    * scale-down/redeploy, and with no handler Bun's default behavior kills the process

@@ -1,4 +1,4 @@
-// DH-0037 (tracking/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md), piece
+// DH-0037 (tracking/archive/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md), piece
 // 2 of 2: the `dh logs <sessionDir>` analysis tool. HANDOFF.md §7 frames the JSONL
 // header-line design as existing "so a tool reading only first lines across all files can
 // reconstruct the complete timeline and agent tree" — no such tool shipped until now. Per-

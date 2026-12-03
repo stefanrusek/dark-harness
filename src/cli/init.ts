@@ -8,7 +8,7 @@ import { fail } from "./deps.ts";
 import { cliDim, cliSuccessGlyph } from "./styling.ts";
 
 /** DH-0035/DH-0096: the `dh.json` scaffolded by `dh init` — kept byte-for-byte in sync with
- * README.md's own sample config so the two never drift apart.
+ * docs/CONFIGURATION.md's own sample config so the two never drift apart.
  *
  * DH-0096: every model id below was verified live against the real provider APIs (Bedrock
  * `ListFoundationModels`/`ListInferenceProfiles` + a smoke-test `Converse` call; Anthropic-
@@ -41,6 +41,7 @@ export const SAMPLE_DH_JSON = Object.freeze(`{
       "provider": "bedrock",
       "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
     },
+    { "name": "ergo", "provider": "bedrock", "model": "us.amazon.ergo-1.0" },
     { "name": "gemma4", "provider": "mantle-openai", "model": "google.gemma-4-31b" },
     {
       "name": "haiku-mantle",

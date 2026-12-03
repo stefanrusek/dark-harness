@@ -2,7 +2,7 @@
 # Post-commit hook: warns when N commits have passed since the last
 # Refactoring-Round trailer commit. Advisory only -- cannot block a commit.
 # Installed via scripts/install-git-hooks.sh (main checkout only). See
-# tracking/DH-0141-formalize-a-periodic-refactoring-round-mechanism.md.
+# tracking/archive/DH-0141-formalize-a-periodic-refactoring-round-mechanism.md.
 set -eu
 
 THRESHOLD="${DH_REFACTOR_THRESHOLD:-15}"

@@ -1,7 +1,7 @@
 // Read tool — reads a file from disk, cat -n style (line numbers), with optional
 // offset/limit. Mirrors Claude Code's Read tool semantics.
 //
-// DH-0014 fix (tracking/DH-0014-read-tool-unbounded-memory-for-large-files.md): the previous
+// DH-0014 fix (tracking/archive/DH-0014-read-tool-unbounded-memory-for-large-files.md): the previous
 // implementation called `new Uint8Array(await file.arrayBuffer())` — reading and decoding the
 // WHOLE file into memory — before the binary-sniff check or any offset/limit slicing ran. A
 // multi-GB file an agent stumbles into (a log, a build artifact) got fully buffered regardless
@@ -145,7 +145,7 @@ export function isNotebookPath(path: string): boolean {
   return path.toLowerCase().endsWith(".ipynb");
 }
 
-// DH-0081 (tracking/DH-0081-read-tool-has-no-pdf-support-at-all-needs-text-extraction-added-then-pagination.md):
+// DH-0081 (tracking/archive/DH-0081-read-tool-has-no-pdf-support-at-all-needs-text-extraction-added-then-pagination.md):
 // PDFs are detected by the `%PDF-` magic bytes at file offset 0, not by extension — matching
 // how the binary-vs-text sniff below already works structurally. `unpdf` is the only one of
 // three candidate PDF-parsing libraries (see the ticket's evaluation table) that survives

@@ -1681,7 +1681,7 @@ describe("main — standalone --instructions path (bypasses Server/TUI/Web entir
     expect(receivedClient).toBe("none");
   });
 
-  // DH-0011 (tracking/DH-0011-no-signal-handling-or-process-group-reaping.md): a SIGTERM
+  // DH-0011 (tracking/archive/DH-0011-no-signal-handling-or-process-group-reaping.md): a SIGTERM
   // during the standalone --instructions/--job run — exactly the "container receives
   // SIGTERM on scale-down" scenario HANDOFF's canonical deployment describes — must call
   // stopRoot() (the same cooperative-cancellation mechanism TaskStop already uses), log
@@ -3338,6 +3338,16 @@ describe("main — dh init", () => {
     // local provider baseURL is an env-var interpolation placeholder, not a hardcoded URL.
     const local = parsed.provider.find((p: { name: string }) => p.name === "local");
     expect(local.baseURL).toBe("$(LOCAL_AI_PROVIDER)");
+  });
+
+  test("scaffolds the ergo Bedrock model entry", () => {
+    const parsed = JSON.parse(SAMPLE_DH_JSON);
+    const ergo = parsed.models.find((m: { name: string }) => m.name === "ergo");
+    expect(ergo).toEqual({
+      name: "ergo",
+      provider: "bedrock",
+      model: "us.amazon.ergo-1.0",
+    });
   });
 
   test("refuses to overwrite an existing config file", async () => {

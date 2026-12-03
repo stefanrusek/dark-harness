@@ -3,7 +3,7 @@
 # checkout only. Copies (not symlinks) the file, since symlinks into
 # .git/hooks/ don't survive `git worktree add` cleanly. Refuses to run (no-op,
 # non-fatal) when the current checkout is a linked worktree rather than the
-# main one. See tracking/DH-0141-formalize-a-periodic-refactoring-round-mechanism.md.
+# main one. See tracking/archive/DH-0141-formalize-a-periodic-refactoring-round-mechanism.md.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

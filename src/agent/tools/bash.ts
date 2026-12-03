@@ -9,7 +9,7 @@
 // Claude Code's own *subagent* Bash threads behave, not a novel choice; see the tool
 // description below, which states this explicitly for the model.
 //
-// DH-0011 fix (tracking/DH-0011-no-signal-handling-or-process-group-reaping.md): the
+// DH-0011 fix (tracking/archive/DH-0011-no-signal-handling-or-process-group-reaping.md): the
 // timeout/abort path used to only call `proc.kill()` on the immediate `bash -c` process —
 // anything that command backgrounded itself (`sleep 300 &`, a daemon it started) kept running
 // as an orphan/zombie after the tool call "ended". Fixed by spawning with `detached: true`

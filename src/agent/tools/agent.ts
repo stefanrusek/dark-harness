@@ -101,7 +101,7 @@ export const agentTool: Tool = Object.freeze<Tool>({
         ? input.run_in_background
         : ctx.runInBackgroundDefault;
 
-    // DH-0013 (tracking/DH-0013-no-cost-turn-time-or-fanout-budgets.md): ctx.spawnAgent()
+    // DH-0013 (tracking/archive/DH-0013-no-cost-turn-time-or-fanout-budgets.md): ctx.spawnAgent()
     // (runtime.ts) throws synchronously when a configured maxConcurrentAgents/maxAgentDepth
     // budget would be exceeded — caught here and surfaced as a normal tool-error result (a
     // clear refusal the spawning agent's own turn can react to), rather than an uncaught

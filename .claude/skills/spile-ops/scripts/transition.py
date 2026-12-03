@@ -7,6 +7,10 @@ Usage:
   transition.py DH-0008 closed --resolution done
   transition.py DH-0004 draft --blocked-by "owner decision on packaging shape"
   transition.py DH-0004 ready --clear-blocked-by
+  transition.py DH-0008 closed --resolution done --no-archive
+
+Closing a ticket also moves it (and its sidecar directory, if any) into
+tracking/archive/ (Spile 0.4.0, recommended not required) unless --no-archive.
 
 Per SPILE-SPEC.md, the lifecycle is advisory: an out-of-order transition
 still succeeds, but this script prints a warning so the operator notices.
@@ -39,6 +43,8 @@ def main():
                     help="set blocked_by to this single reason/ticket-id")
     ap.add_argument("--clear-blocked-by", action="store_true")
     ap.add_argument("--owner", default=None)
+    ap.add_argument("--no-archive", action="store_true",
+                    help="don't move a newly closed ticket into tracking/archive/")
     ap.add_argument("--no-regen", action="store_true")
     args = ap.parse_args()
 
@@ -83,6 +89,10 @@ def main():
         f.write(join_front_matter(fm_lines, body))
 
     print(f"{args.ticket_id}: {old_status} -> {args.new_status}")
+
+    if args.new_status == "closed" and not args.no_archive:
+        from common import archive_ticket
+        archive_ticket(path)
 
     if not args.no_regen:
         import subprocess

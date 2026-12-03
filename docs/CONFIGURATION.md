@@ -35,6 +35,7 @@ This is exactly what `dh init` writes:
       "provider": "bedrock",
       "model": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
     },
+    { "name": "ergo", "provider": "bedrock", "model": "us.amazon.ergo-1.0" },
     { "name": "gemma4", "provider": "mantle-openai", "model": "google.gemma-4-31b" },
     {
       "name": "haiku-mantle",
@@ -206,7 +207,7 @@ Uses the Anthropic SDK's Messages API directly. Two shapes:
 - **Tool calling** — OpenAI-shaped `tool_calls` are translated to and from `dh`'s internal tool
   representation; this is the provider type Amazon Bedrock Mantle's `mantle-openai` route uses,
   and it's live-verified working end to end with tool use (see
-  `tracking/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`).
+  `tracking/archive/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`).
 - **Errors** — a connection failure (DNS, connection refused, TLS) classifies distinctly from
   an HTTP error response (4xx/5xx), same `ProviderError` taxonomy as the other two types.
 
@@ -229,7 +230,7 @@ Both routes authenticate with the same key, conventionally interpolated as
 `$(BEDROCK_MANTLE_API_KEY)` (not an AWS SDK credential chain call — a plain bearer token in the
 `apiKey` field). `"haiku-mantle"` (via `mantle-anthropic`) and `"gemma4"` (via `mantle-openai`)
 are both live-verified working end to end, tool-use included — see
-`tracking/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`.
+`tracking/archive/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`.
 
 `"gemma4"` connects fine (`dh doctor` PASSes it) but is **chat-only** — live testing found it
 reliably hallucinates tool calls (fake fenced text describing a call, never a real `tool_use`/

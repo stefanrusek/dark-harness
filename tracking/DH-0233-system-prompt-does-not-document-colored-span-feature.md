@@ -2,7 +2,7 @@
 spile: ticket
 id: DH-0233
 type: bug
-status: verifying
+status: unverified
 owner: iris
 resolution:
 blocked_by: [DH-0206]

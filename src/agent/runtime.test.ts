@@ -703,7 +703,7 @@ describe("AgentRuntime", () => {
     expect(a.sessionId.length).toBeGreaterThan(0);
   });
 
-  // DH-0012 (tracking/DH-0012-unbounded-memory-growth-across-harness.md): AgentRuntime
+  // DH-0012 (tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md): AgentRuntime
   // threads config.limits.completedRetention into its TaskRegistry's eviction cap.
   test("config.limits.completedRetention threads into the runtime's TaskRegistry eviction cap", async () => {
     const runtime = newAgentRuntime({

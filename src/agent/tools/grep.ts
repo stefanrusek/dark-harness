@@ -1,4 +1,4 @@
-// Grep tool (DH-0054: tracking/DH-0054-no-first-class-grep-glob-tools.md) — structured,
+// Grep tool (DH-0054: tracking/archive/DH-0054-no-first-class-grep-glob-tools.md) — structured,
 // cross-platform content search by regex (JS RegExp syntax), mirroring Claude Code's Grep
 // tool. Before this, search was entirely delegated to shelling out via Bash (`grep`/`rg`),
 // which works but comes with shell-quoting footguns and unstructured text output; this

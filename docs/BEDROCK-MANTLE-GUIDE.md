@@ -483,11 +483,11 @@ worked, condensed:
 
 ## References
 
-- `tracking/DH-0106-gemma4-bedrock-default-model-hallucinates-tool-calls-instead-of-making-them.md`
-- `tracking/DH-0107-real-gemma-4-support-requires-a-new-provider-type-bedrock-mantle-openai-compatible-api.md`
-- `tracking/DH-0118-amazon-bedrock-mantle-is-a-real-separate-endpoint-wire-it-up-as-its-own-provider-not-folded-into-bedrock.md`
-- `tracking/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`
-- `tracking/DH-0120-openai-compatible-provider-omitted-required-type-function-on-outgoing-tool-calls.md`
+- `tracking/archive/DH-0106-gemma4-bedrock-default-model-hallucinates-tool-calls-instead-of-making-them.md`
+- `tracking/archive/DH-0107-real-gemma-4-support-requires-a-new-provider-type-bedrock-mantle-openai-compatible-api.md`
+- `tracking/archive/DH-0118-amazon-bedrock-mantle-is-a-real-separate-endpoint-wire-it-up-as-its-own-provider-not-folded-into-bedrock.md`
+- `tracking/archive/DH-0119-real-bedrock-mantle-integration-live-verified-mantle-anthropic-mantle-openai.md`
+- `tracking/archive/DH-0120-openai-compatible-provider-omitted-required-type-function-on-outgoing-tool-calls.md`
 - `src/agent/providers/openai-compatible.ts`
 - `src/agent/providers/openai-compatible.test.ts`
 - `src/agent/providers/index.ts`
