@@ -14,6 +14,46 @@ function turn(overrides: Partial<Turn> & Pick<Turn, "role" | "text">): Turn {
   return overrides;
 }
 
+/** Walks a rendered Ink frame and records whether each visible character has SGR underline
+ * active. Used to catch style bleeding across rows, which is invisible to tests that only
+ * inspect renderMarkdownRows' pre-Ink string output. */
+function underlineMap(frame: string): { text: string; underlined: boolean[] } {
+  let underline = false;
+  let text = "";
+  const underlined: boolean[] = [];
+  let i = 0;
+  while (i < frame.length) {
+    if (frame[i] === "\x1b" && frame[i + 1] === "[") {
+      const end = frame.indexOf("m", i + 2);
+      if (end !== -1) {
+        const raw = frame.slice(i + 2, end);
+        const params = raw === "" ? [0] : raw.split(";").map((p) => Number.parseInt(p, 10));
+        for (const code of params) {
+          if (code === 0) underline = false;
+          else if (code === 4) underline = true;
+          else if (code === 24) underline = false;
+        }
+        i = end + 1;
+        continue;
+      }
+    }
+    const ch = frame[i] as string;
+    text += ch;
+    underlined.push(underline);
+    i += 1;
+  }
+  return { text, underlined };
+}
+
+function expectUnderline(frame: string, target: string, expected: boolean): void {
+  const { text, underlined } = underlineMap(frame);
+  const start = text.indexOf(target);
+  expect(start).toBeGreaterThanOrEqual(0);
+  const states = underlined.slice(start, start + target.length);
+  expect(states).toHaveLength(target.length);
+  expect(states.every((value) => value)).toBe(expected);
+}
+
 describe("renderTranscript", () => {
   test("user turn: bold-yellow '>' gutter on the first row, plain indent on continuations", () => {
     const rows = renderTranscript([turn({ role: "user", text: "hello" })], 40);
@@ -81,6 +121,27 @@ describe("TranscriptPane", () => {
     const frame = lastFrame() ?? "";
     expect(frame).toContain("[ dh ]");
     expect(frame).toContain("dh 0.1.0 (abc123)");
+  });
+
+  test("link underline does not bleed into the URL or following text through Ink", () => {
+    const { lastFrame } = render(
+      React.createElement(TranscriptPane, {
+        transcript: [
+          turn({
+            role: "assistant",
+            text: "[link](https://example.com) trailing\n\nplain after",
+          }),
+        ],
+        cols: 80,
+        height: 6,
+        emptyText: "",
+      }),
+    );
+    const frame = lastFrame() ?? "";
+    expectUnderline(frame, "link", true);
+    expectUnderline(frame, "https://example.com", false);
+    expectUnderline(frame, "trailing", false);
+    expectUnderline(frame, "plain after", false);
   });
 
   test("DH-0214: a precomposed accented char followed by an extra combining mark doesn't drop the next character through Ink's real render path", () => {

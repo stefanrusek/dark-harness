@@ -100,7 +100,7 @@ describe("renderMarkdownRows — visible content", () => {
     const h1Rows = renderMarkdownRows(parseMarkdown("# Title"), 40);
     const h2Rows = renderMarkdownRows(parseMarkdown("## Title"), 40);
     expect(h1Rows[0]).not.toBe(h2Rows[0]);
-    expect(h1Rows[0]).toContain("\x1b[1;4m"); // bold+underline, only on h1
+    expect(h1Rows[0]).toContain("\x1b[1m\x1b[4m"); // bold+underline, only on h1
     expect(h2Rows[0]).not.toContain("4m");
   });
 

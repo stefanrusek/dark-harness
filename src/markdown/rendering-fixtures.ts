@@ -47,6 +47,11 @@ export interface RenderingFixture {
 }
 
 const RESET = "\x1b[0m";
+/** One CSI sequence per attribute — see markdown-ansi.ts's sgrPrefix for why compound
+ * `1;4`-style sequences are deliberately avoided (Ink's tokenizer mis-computes their reset). */
+function sgr(...codes: string[]): string {
+  return codes.map((code) => `\x1b[${code}m`).join("");
+}
 const BOLD = "1";
 const ITALIC = "3";
 const UNDERLINE = "4";
@@ -65,7 +70,7 @@ export const renderingFixtures: readonly RenderingFixture[] = Object.freeze([
       const row = rows[0] as string;
       expect(stripAnsi(row)).toBe(`Heading ${level}`);
       const codes = level === 1 ? [BOLD, UNDERLINE] : level <= 3 ? [BOLD, CYAN] : [BOLD, CYAN, DIM];
-      expect(row.startsWith(`\x1b[${codes.join(";")}m`)).toBe(true);
+      expect(row.startsWith(sgr(...codes))).toBe(true);
       expect(row.endsWith(RESET)).toBe(true);
     },
     web: (root: FixtureElement) => {
@@ -239,7 +244,7 @@ export const renderingFixtures: readonly RenderingFixture[] = Object.freeze([
     name: "link",
     markdown: "[link](https://x.example)",
     tui: (rows) => {
-      expect(rows).toEqual([`\x1b[${UNDERLINE};${BLUE}mlink\x1b[0m (https://x.example)\x1b[0m`]);
+      expect(rows).toEqual([`${sgr(UNDERLINE, BLUE)}link\x1b[0m (https://x.example)\x1b[0m`]);
     },
     web: (root) => {
       const anchor = root.querySelector("a");
@@ -254,7 +259,7 @@ export const renderingFixtures: readonly RenderingFixture[] = Object.freeze([
     name: "link with title",
     markdown: '[link](https://x.example "a title")',
     tui: (rows) => {
-      expect(rows).toEqual([`\x1b[${UNDERLINE};${BLUE}mlink\x1b[0m (https://x.example)\x1b[0m`]);
+      expect(rows).toEqual([`${sgr(UNDERLINE, BLUE)}link\x1b[0m (https://x.example)\x1b[0m`]);
     },
     web: (root) => {
       const anchor = root.querySelector("a");
