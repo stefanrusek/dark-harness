@@ -388,7 +388,7 @@ skill commands as you type, navigable with the arrow keys and Enter/Tab to accep
 
 - **Model output is not streamed token-by-token.** A long assistant turn appears all at once
   in the TUI/web UI when the turn completes, rather than incrementally — see
-  `tracking/DH-0044-no-streaming-partial-output.md`.
+  `tracking/archive/DH-0044-no-streaming-partial-output.md`.
 
 This is a UX/latency gap, not missing functionality in the sense of "the tool call doesn't
 happen."

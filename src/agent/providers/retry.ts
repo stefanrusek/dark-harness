@@ -1,5 +1,5 @@
 // Shared retry/backoff helper for provider adapters (DH-0009:
-// tracking/DH-0009-provider-retry-backoff-and-error-taxonomy.md). Both anthropic.ts and
+// tracking/archive/DH-0009-provider-retry-backoff-and-error-taxonomy.md). Both anthropic.ts and
 // bedrock.ts wrap every SDK failure in a classified ProviderError (see types.ts) and hand it
 // to `withRetry`, which retries only `retryable` errors with bounded, jittered exponential
 // backoff — a transient 429/5xx/network blip during an hours-long unattended dark-factory run

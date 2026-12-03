@@ -1681,7 +1681,7 @@ describe("main — standalone --instructions path (bypasses Server/TUI/Web entir
     expect(receivedClient).toBe("none");
   });
 
-  // DH-0011 (tracking/DH-0011-no-signal-handling-or-process-group-reaping.md): a SIGTERM
+  // DH-0011 (tracking/archive/DH-0011-no-signal-handling-or-process-group-reaping.md): a SIGTERM
   // during the standalone --instructions/--job run — exactly the "container receives
   // SIGTERM on scale-down" scenario HANDOFF's canonical deployment describes — must call
   // stopRoot() (the same cooperative-cancellation mechanism TaskStop already uses), log

@@ -365,7 +365,7 @@ No cross-domain requests. Nothing deferred.
 
 ### 2026-07-15 — Round 5 status: `TASK_FAILED` reliability (DH-0001)
 
-Worked `tracking/DH-0001-task-failed-marker-reliability.md`: live testing against
+Worked `tracking/archive/DH-0001-task-failed-marker-reliability.md`: live testing against
 gemma-4-31b showed the model correctly stating in plain English that it could not complete
 an impossible task, but never emitting the literal `TASK_FAILED` marker Round 3 taught it —
 so `dh` reported exit code 0 for a self-acknowledged failure.

@@ -1,4 +1,4 @@
-// Glob tool (DH-0054: tracking/DH-0054-no-first-class-grep-glob-tools.md) — fast file-path
+// Glob tool (DH-0054: tracking/archive/DH-0054-no-first-class-grep-glob-tools.md) — fast file-path
 // glob matching, structured (a plain list of matched paths) and cross-platform, mirroring
 // Claude Code's Glob tool. Before this, search was entirely delegated to shelling out via
 // Bash (`find`), which works but is weaker than a purpose-built tool: shell-quoting footguns,

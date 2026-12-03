@@ -1,6 +1,6 @@
 ---
 name: gate-check
-description: "Dispatch a strict, checked-in gate-check sub-agent against a finished worktree — it fetches the ticket, runs the real CLAUDE.md §5 gate commands (typecheck/lint/test:coverage/e2e), verifies CLAUDE.md §9 acceptance-criteria → test coverage, reports a pass/fail verdict, and moves the ticket to verifying with a dated Notes entry. Use this instead of running gates inline as the coordinator whenever a ticket's implementation work looks done and needs verification before it can close."
+description: "Dispatch a strict, checked-in gate-check sub-agent against a finished worktree — it fetches the ticket, runs the real CLAUDE.md §5 gate commands (typecheck/lint/test:coverage/e2e), verifies CLAUDE.md §9 acceptance-criteria → test coverage, reports a pass/fail verdict, and moves the ticket to verifying (pass) or unverified (fail) with a dated Notes entry. Use this instead of running gates inline as the coordinator whenever a ticket's implementation work looks done and needs verification before it can close."
 ---
 
 # gate-check
@@ -19,7 +19,7 @@ This is process tooling for dark-harness's own coordination (like `spile-ops` an
 ## When to use
 
 Whenever an implementer reports a ticket's work as done and it needs verification before
-moving further in the lifecycle (typically `implementing` → `verifying` → `closed`). Do not
+moving further in the lifecycle (typically `implementing` → `unverified` → `verifying` → `closed`). Do not
 run the gate commands yourself inline — dispatch this instead, so the verdict comes from a
 dedicated, auditable sub-agent run rather than the coordinator's own (unrecorded,
 easy-to-shortcut) judgment.

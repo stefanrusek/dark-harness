@@ -1,4 +1,4 @@
-// DH-0038 (tracking/DH-0038-no-crash-recovery-or-session-resume.md): `--resume <sessionId>`
+// DH-0038 (tracking/archive/DH-0038-no-crash-recovery-or-session-resume.md): `--resume <sessionId>`
 // crash-recovery mechanism. This module is the replay half — a pure(-ish, filesystem-reading)
 // fold of an agent's durable JSONL event stream (ADR 0004/0005) back into an equivalent
 // `ProviderMessage[]` history, per the architect (Fable) design's D1/D6/D7.

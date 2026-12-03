@@ -106,7 +106,7 @@ export class TaskFinishedError extends Error {
   }
 }
 
-/** DH-0012 (tracking/DH-0012-unbounded-memory-growth-across-harness.md): default cap on
+/** DH-0012 (tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md): default cap on
  * terminal/completed tasks retained before the oldest are evicted, when `dh.json`'s
  * `limits.completedRetention` is omitted. */
 export const DEFAULT_COMPLETED_RETENTION = 50;

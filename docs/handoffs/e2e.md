@@ -591,7 +591,7 @@ with failing gates was left uncommitted going into this round.
 
 ### 2026-07-15 — Round 7 (Hedy, fresh process): closed DH-0006, plain multi-turn conversation e2e coverage
 
-Picked up `tracking/DH-0006-e2e-multiturn-conversation-coverage.md` (already `implementing`),
+Picked up `tracking/archive/DH-0006-e2e-multiturn-conversation-coverage.md` (already `implementing`),
 the oldest open thread in this domain — flagged by Round 1, re-flagged every round since
 (Round 2, Round 2 gap-2a, Round 4, Round 5, Round 6 implicitly): every existing e2e test that
 happens to touch a second exchange (the sub-agent-spawning test) does so as a side effect of
@@ -647,7 +647,7 @@ environment gaps every prior round has hit (no `tmux`, no Chromium binary at
 `/opt/pw-browsers/chromium`, the pre-existing `security.test.ts` bearer-token SSE timeout) —
 no regressions from this change.
 
-**Ticket closed:** `tracking/DH-0006-e2e-multiturn-conversation-coverage.md` front matter set
+**Ticket closed:** `tracking/archive/DH-0006-e2e-multiturn-conversation-coverage.md` front matter set
 to `status: closed`, `resolution: done`, with a Resolution section added; regenerated
 `tracking/views/dark-harness-view.md` to move DH-0006 from `implementing` to
 `Recently Closed`.
@@ -661,8 +661,8 @@ Round 1.
 ### 2026-07-15 — Round 8 (fresh process again): closed DH-0033 and DH-0034
 
 Came online fresh to work two tickets, both already `status: implementing`:
-`tracking/DH-0033-mock-provider-cannot-simulate-errors-or-streaming.md` and
-`tracking/DH-0034-e2e-flakiness-risks-and-missing-connect-web-coverage.md`. Same recurring
+`tracking/archive/DH-0033-mock-provider-cannot-simulate-errors-or-streaming.md` and
+`tracking/archive/DH-0034-e2e-flakiness-risks-and-missing-connect-web-coverage.md`. Same recurring
 worktree-provenance bug, a fifth time (branched from the pre-domain-landing ancestor
 `12679e4`, zero unique commits); fast-forwarded to real HEAD (`33dc751`) before starting —
 now enough repeats across rounds that this really does look like something in the

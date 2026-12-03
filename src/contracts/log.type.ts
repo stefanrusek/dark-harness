@@ -47,7 +47,7 @@ export interface LogHeader {
    * one) and for any sub-agent spawned without it — readers must tolerate its absence exactly
    * like any other optional header field. */
   description?: string;
-  /** DH-0038 (tracking/DH-0038-no-crash-recovery-or-session-resume.md), architect-signed
+  /** DH-0038 (tracking/archive/DH-0038-no-crash-recovery-or-session-resume.md), architect-signed
    * additive header field: present iff this agent's conversation was reconstructed via
    * `--resume <sessionId>` — names the session directory it continued from. Only ever set
    * on a root agent's header (resume is root-only in v1 — see `src/agent/resume.ts`'s doc
@@ -150,7 +150,7 @@ export interface LogModelSwitchedEvent extends LogEventBase {
   to: string;
 }
 
-/** DH-0045 (tracking/DH-0045-no-extended-thinking-support.md §6): durable record of
+/** DH-0045 (tracking/archive/DH-0045-no-extended-thinking-support.md §6): durable record of
  * extended-thinking content. Not a `message` role — reasoning is not part of the message
  * record. Ciphertext (`redacted_thinking` blocks) is never logged; `content` is empty when
  * `redacted` is true. */

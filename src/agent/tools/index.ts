@@ -27,7 +27,7 @@ import { webSearchTool } from "./web-search.ts";
 import { workflowTool } from "./workflow.ts";
 import { writeTool } from "./write.ts";
 
-// DH-0054 (tracking/DH-0054-no-first-class-grep-glob-tools.md): Grep/Glob join the fixed
+// DH-0054 (tracking/archive/DH-0054-no-first-class-grep-glob-tools.md): Grep/Glob join the fixed
 // tool set alongside Bash — search is no longer entirely informal ("shell out to grep/find
 // via Bash"); Bash's own `grep`/`find` remain available too (the cli-tools skill's "generic
 // POSIX tools" framing), this just gives a structured, cross-platform alternative.

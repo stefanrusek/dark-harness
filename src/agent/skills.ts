@@ -1,7 +1,7 @@
 // Skill discovery/loading — scans dh.json's skillPaths for `<name>/SKILL.md` (Claude Code
 // convention, per HANDOFF.md §5). Used by the Skill tool's ctx.loadSkill.
 //
-// DH-0016 fix (tracking/DH-0016-skill-system-loading-and-discovery-gaps.md), cross-domain with
+// DH-0016 fix (tracking/archive/DH-0016-skill-system-loading-and-discovery-gaps.md), cross-domain with
 // Prompt (discovery/enumeration lives in src/prompt/skills.ts; loading lives here):
 //
 // 1. The bundled `cli-tools` skill's body was embedded at compile time only into

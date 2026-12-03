@@ -1,5 +1,5 @@
 // Shared plumbing for the DH-0060 TUI behavioral spike scripts (see
-// tracking/DH-0060-tui-overnight-behavioral-test-agent-tmux-text-screenshot-verification-suite.md).
+// tracking/archive/DH-0060-tui-overnight-behavioral-test-agent-tmux-text-screenshot-verification-suite.md).
 //
 // These spikes are NOT `bun test` files on purpose: they are standalone scripts a haiku-tier
 // verification sub-agent runs directly (`bun e2e/spikes/tui/spike-<name>.ts`) and whose

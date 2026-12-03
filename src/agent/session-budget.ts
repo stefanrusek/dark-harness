@@ -1,5 +1,5 @@
 // DH-0173: extracted from AgentRuntime — session-wide cumulative cost/token/wall-clock
-// budget bookkeeping (DH-0013, tracking/DH-0013-no-cost-turn-time-or-fanout-budgets.md).
+// budget bookkeeping (DH-0013, tracking/archive/DH-0013-no-cost-turn-time-or-fanout-budgets.md).
 // Behavior-preserving extraction: the tripping/reporting logic itself still lives in
 // AgentRuntime (it needs to reach across root + every sub-agent task, which only the
 // runtime sees), but the pure "how much have we spent, have we crossed a configured cap"
