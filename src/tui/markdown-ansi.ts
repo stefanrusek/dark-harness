@@ -67,7 +67,15 @@ interface Segment {
 }
 
 function sgrPrefix(codes: readonly string[]): string {
-  return codes.length === 0 ? "" : `\x1b[${codes.join(";")}m`;
+  // Emit each attribute as its own CSI sequence instead of joining with ";" (e.g.
+  // `\x1b[4m\x1b[34m`, not `\x1b[4;34m`). Ink's @alcalzone/ansi-tokenize dependency computes a
+  // single end code for a compound SGR by looking only at its first numeric parameter, so
+  // "4;34" is treated as a style whose reset is `49m` (background reset). A real terminal then
+  // keeps underline+blue active through the URL/plain text that follows a link and across row
+  // boundaries — the "broken underlines" this guards against. Splitting the attributes lets
+  // that tokenizer emit the correct per-attribute resets (`24m` underline-off, `39m` default
+  // foreground, etc.) when Ink re-serializes the frame.
+  return codes.map((code) => `\x1b[${code}m`).join("");
 }
 
 /** Inline AST -> logical lines of styled segments, splitting on embedded `"\n"` text (from

@@ -2,9 +2,9 @@
 spile: ticket
 id: DH-0232
 type: bug
-status: unverified
+status: closed
 owner: stefan
-resolution:
+resolution: done
 blocked_by: []
 created: 2026-07-19
 relations:
@@ -26,7 +26,9 @@ When rendering Markdown inline links (e.g., `[link text](url)`) in both the TUI 
 ### As an operator reading a transcript, I want link underlines to stop at the link end
 
 - Given agent output containing a Markdown link like `[Dark Harness](https://github.com/example/dark-harness)`, when rendered in the TUI, then only the link text "Dark Harness" is underlined; any text immediately after the closing parenthesis is not underlined.
+  Verified by `src/tui/markdown-ansi.test.ts` — `DH-0232: link's underline+blue does not bleed into text glued immediately after it (no space)`, and by the real Ink render-path regression in `src/tui/ink/TranscriptPane.test.tsx` — `link underline does not bleed into the URL or following text through Ink`.
 - Given the same link in the Web UI, then only the `<a>` element's text is styled as underlined; surrounding text has no underline.
+  Verified by `src/web/client/markdown-dom.test.ts` — `DH-0232: link immediately followed by text with no space — trailing text is not inside the anchor`.
 
 ## Functional Requirements
 
@@ -77,3 +79,21 @@ Read `src/tui/markdown-ansi.ts` and `src/web/client/markdown-dom.ts` in full and
 - **Web:** confirmed no real bug, as the ticket's own Open Questions flagged as the likely outcome. `renderInlineNode`'s `link` case creates a real `<a>` element and appends the link's children as descendants; any text node that follows in the parent (e.g. from a sibling `text` inline node) is appended as the anchor's *sibling*, not its descendant, so no CSS applied to the anchor (underline via default `<a>` styling or `styles.css`) can cascade onto it — DOM/CSS scoping has no ANSI-style "persistent terminal state" failure mode to begin with.
 - Added regression tests pinning the "link immediately followed by other text, no space" case (FR #4) to both `src/tui/markdown-ansi.test.ts` and `src/web/client/markdown-dom.test.ts` so this stays covered going forward, even though no source change was required.
 - Gates: `bun run typecheck` and `bun run lint` clean. `bun test src/tui/markdown-ansi.test.ts src/web/client/markdown-dom.test.ts` — 131/131 pass, including the two new DH-0232 tests. Full `bun run test:coverage` shows one unrelated pre-existing failure in `src/web/client/app.test.ts` (queued-turn cancel button) caused by concurrent uncommitted work from other agents on DH-0230/DH-0231 in `src/tui/` (`app.ts`, `mouse.ts`, `Composer.tsx`) sharing this checkout — confirmed unrelated by stashing only this ticket's two changed files and re-running, which reproduces the same failure with or without this ticket's changes. Coverage itself is 100%. `bun run e2e` likewise has one unrelated PTY-boot timeout/tmux failure, same root cause (shared TUI files mid-edit by concurrent agents), not touching `markdown-ansi.ts` or `markdown-dom.ts`.
+
+### 2026-12-03 — Closed: the surviving TUI bug was downstream of the renderer
+
+The DH-0065-era verification above was correct for `renderMarkdownRows`' own string output,
+but the visible TUI bug survived one layer downstream. Ink's `@alcalzone/ansi-tokenize`
+dependency computes one reset for a compound SGR such as `4;34` by looking only at its first
+numeric parameter; it therefore treats the sequence as ending with `49m` (background reset)
+instead of the correct `24m` (underline off) + `39m` (default foreground). Ink's
+re-serialization consequently left underline and blue active through the URL and following
+text/rows even though the pre-Ink string contained a reset.
+
+Commit `17c9593` (`Fix TUI underline bleed through Ink`) fixes the boundary by emitting one
+CSI sequence per attribute (`\x1b[4m\x1b[34m`) from `sgrPrefix`, so Ink can compute the
+correct per-attribute resets. The User Story bullets above name the renderer, real-Ink-path,
+and Web regression tests that prove the fix.
+
+Gates on the committed change: `bun run typecheck`, `bun run lint`, `bun run test:coverage`
+(147/147 files, 100% line coverage), and `bun run e2e` (41/41 tests) all pass.
