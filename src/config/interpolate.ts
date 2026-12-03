@@ -1,7 +1,7 @@
 // Resolves `$(VAR)` in any string value against process.env at load time (HANDOFF.md §5).
 // Applied recursively across the whole parsed config tree before validation.
 //
-// DH-0015 fix (tracking/DH-0015-config-validation-gaps.md): `$(VAR)` had no escape mechanism —
+// DH-0015 fix (tracking/archive/DH-0015-config-validation-gaps.md): `$(VAR)` had no escape mechanism —
 // a literal `$(...)`-shaped string (meant for a subprocess a Bash-tool call runs, not for `dh`
 // itself) was always either interpolated or, if the referenced name happened not to be a real
 // env var, errored outright. `$$(...)` now escapes to a literal `$(...)` (the `$$` collapses

@@ -51,5 +51,5 @@ runtime.ts's `result.success ? Success : TaskFailure` mapping. This amendment cl
 No new exit code is introduced; this only assigns a semantic to which existing code (0 vs 1)
 an operator-initiated stop of an interactive session reports, based on whether the agent was
 idle or busy at the moment it was stopped. See
-`tracking/DH-0059-interactive-root-agent-never-reaches-session-ended-without-an-explicit-stop.md`
+`tracking/archive/DH-0059-interactive-root-agent-never-reaches-session-ended-without-an-explicit-stop.md`
 for the full design.

@@ -205,7 +205,7 @@ export class AgentRuntime {
   // AgentLoopParams.signal addition.
   private rootController: AbortController | undefined;
 
-  // DH-0013 (tracking/DH-0013-no-cost-turn-time-or-fanout-budgets.md) — session-wide budget
+  // DH-0013 (tracking/archive/DH-0013-no-cost-turn-time-or-fanout-budgets.md) — session-wide budget
   // bookkeeping. `maxTurns` (existing) was the only safety valve on a running session; these
   // extend that to cumulative cost/tokens, wall-clock duration, and sub-agent fan-out, all
   // optional (config.options.max*) and all enforced here since AgentRuntime, not loop.ts, is

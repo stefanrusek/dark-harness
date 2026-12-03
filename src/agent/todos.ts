@@ -1,6 +1,6 @@
 // TodoStore — per-agent, in-memory, self-authored plan/checklist store backing the
 // TodoCreate/TodoGet/TodoList/TodoUpdate tool family (DH-0076,
-// tracking/DH-0076-no-taskcreate-tasklist-taskget-taskupdate-equivalent-structured-todo-plan-tracking-for-the-main-agent.md).
+// tracking/archive/DH-0076-no-taskcreate-tasklist-taskget-taskupdate-equivalent-structured-todo-plan-tracking-for-the-main-agent.md).
 //
 // Deliberately NOT TaskRegistry (src/agent/tasks.ts): TaskRegistry supervises real
 // concurrent processes (abort controllers, output buffers, message sinks) for background

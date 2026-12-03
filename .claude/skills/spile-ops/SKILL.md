@@ -1,6 +1,6 @@
 ---
 name: spile-ops
-description: "Mechanical operations on this repo's Spile ticket tracker (tracking/): minting a new ticket with correct front matter and ID, transitioning a ticket's status, and regenerating tracking/views/dark-harness-view.md. Use this whenever asked to file/create a ticket, move a ticket between statuses (draft/refining/ready/implementing/verifying/closed), close a ticket, or refresh the tracker view — instead of hand-writing or hand-editing ticket markdown files. This is process tooling for dark-harness's own coordination, per tracking/SPILE-SPEC.md and tracking/DH-0008-adopt-spile-ops-skill.md — not part of the dh product itself."
+description: "Mechanical operations on this repo's Spile ticket tracker (tracking/): minting a new ticket with correct front matter and ID, transitioning a ticket's status, and regenerating tracking/views/dark-harness-view.md. Use this whenever asked to file/create a ticket, move a ticket between statuses (draft/refining/ready/implementing/unverified/verifying/closed), close or archive a ticket, or refresh the tracker view — instead of hand-writing or hand-editing ticket markdown files. This is process tooling for dark-harness's own coordination, per tracking/SPILE-SPEC.md and tracking/archive/DH-0008-adopt-spile-ops-skill.md — not part of the dh product itself."
 ---
 
 # spile-ops
@@ -79,22 +79,37 @@ python3 .claude/skills/spile-ops/scripts/transition.py DH-0004 ready --clear-blo
 
 - Positional args: ticket ID (must match an existing `tracking/DH-NNNN-*.md` file — the slug
   doesn't matter, only the ID prefix) and the new status (one of `draft`, `refining`,
-  `ready`, `implementing`, `verifying`, `closed`).
+  `ready`, `implementing`, `unverified`, `verifying`, `closed`).
 - Closing a ticket (`closed`) **requires** `--resolution done|wontfix|duplicate|superseded`
   — the script refuses to close without one, since the spec ties `closed` to a resolution
   as a linear-lifecycle substitute for separate done/wontfix statuses.
 - `--blocked-by "text"` / `--clear-blocked-by` set or clear the `blocked_by` field.
   Blockage is orthogonal to status per the spec — you can block a ticket at any status.
 - `--owner NAME` reassigns the accountable human if asked.
-- The lifecycle (`draft → refining → ready → implementing → verifying → closed`) is
+- The lifecycle (`draft → refining → ready → implementing → unverified → verifying → closed`, Spile 0.4.0) is
   **advisory, not enforced** (spec's explicit design principle) — an out-of-order jump
   prints a warning to stderr but still succeeds. Don't second-guess a requested transition
   just because it skips a stage; just execute it and surface the warning.
+- Closing also **archives**: the ticket (plus its sidecar directory, if any) is `git mv`'d into
+  `tracking/archive/` (Spile 0.4.0: recommended, not required). Pass `--no-archive` to leave it.
 - Regenerates the view doc automatically afterward (again, `--no-regen` to skip).
+
+## Archiving closed tickets
+
+```
+python3 .claude/skills/spile-ops/scripts/archive.py DH-0008 DH-0009
+python3 .claude/skills/spile-ops/scripts/archive.py --all     # every closed ticket still in tracking/
+```
+
+Only `closed` tickets are archived (others are skipped with a warning); archived tickets never
+move back out. Each move rewrites exact-filename references (`tracking/DH-NNNN-slug.md`) elsewhere
+in the repo to `tracking/archive/...` so links don't dangle; glob-style references
+(`tracking/DH-NNNN-*.md`) are left alone. All scripts (`list_tickets`, `resolve_ticket_path`)
+look in both `tracking/` and `tracking/archive/`.
 
 All ticket-by-ID lookups (in `transition.py`, `rename_ticket.py`, and any future script) go
 through one shared resolver, `resolve_ticket_path(ticket_id)` in `scripts/common.py`: it globs
-`tracking/DH-NNNN-*.md` for the given ID and returns the single match, erroring loudly if
+`tracking/DH-NNNN-*.md` (and `tracking/archive/`) for the given ID and returns the single match, erroring loudly if
 there are zero (no such ticket) or more than one (data corruption — two files claiming the
 same ID). Nothing should hand-roll its own `ls`/`grep`/`os.listdir` lookup against
 `tracking/` — use this helper instead.
@@ -128,7 +143,7 @@ python3 .claude/skills/spile-ops/scripts/regen_view.py
 Rewrites `tracking/views/dark-harness-view.md` from scratch by scanning every
 `tracking/DH-NNNN-*.md` ticket's front matter:
 
-- **Needs Attention**: every ticket with status `refining` or `verifying`, plus every ticket
+- **Needs Attention**: every ticket with status `refining` or `unverified`, plus every ticket
   with a non-empty `blocked_by`, regardless of status.
 - **Board**: every non-closed ticket, grouped into `###` subsections by status in lifecycle
   order (empty statuses are omitted, not shown as empty headers). A 🔒 badge marks a blocked

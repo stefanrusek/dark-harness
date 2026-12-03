@@ -138,7 +138,7 @@ export interface ModelSwitchedEvent extends SseEventBase {
 }
 
 /**
- * DH-0045 (tracking/DH-0045-no-extended-thinking-support.md §6): extended-thinking content.
+ * DH-0045 (tracking/archive/DH-0045-no-extended-thinking-support.md §6): extended-thinking content.
  * A distinct event type (not a `blockType` discriminator on `AgentOutputEvent`) so an
  * unaware client degrades to *invisible* rather than rendering the model's private reasoning
  * as answer text.

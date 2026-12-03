@@ -306,7 +306,7 @@ are untouched by this round and still need checking against Core's current state
 ### 2026-07-15 — DH-0007 status: CLOSED (verification pass, no code changes)
 
 Went back and explicitly checked all three Round-1 open threads against the current
-codebase, per `tracking/DH-0007-server-round1-open-threads-verification.md`. All three are
+codebase, per `tracking/archive/DH-0007-server-round1-open-threads-verification.md`. All three are
 resolved:
 
 1. **`AgentLoopHandle` reconciliation** — `src/cli.ts`'s `AgentRuntimeLoopAdapter` bridges

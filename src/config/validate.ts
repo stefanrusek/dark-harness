@@ -18,7 +18,7 @@ import { ConfigError } from "./errors.ts";
 
 const PROVIDER_TYPES = ["anthropic", "bedrock", "openai-compatible"] as const;
 
-// DH-0015 fix (tracking/DH-0015-config-validation-gaps.md): provider/mcpServers entries used
+// DH-0015 fix (tracking/archive/DH-0015-config-validation-gaps.md): provider/mcpServers entries used
 // to spread unknown keys straight through unchecked (`{ ...raw, name, type }`), unlike the
 // strict top-level allowlist just below — a typo'd key inside one of these (e.g. `apiKye`
 // instead of `apiKey`) was silently accepted, with the intended field silently `undefined`,

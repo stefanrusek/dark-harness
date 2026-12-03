@@ -1,7 +1,7 @@
 ---
 title: Untitled
 name: spile
-version: 0.2.0
+version: 0.4.0
 status: draft
 ---
 
@@ -31,12 +31,15 @@ Spile works standalone against any git repository. It is also designed to be a f
 
 Each project is one flat directory. There are no status or type subdirectories; tickets never move as they progress.
 
+A project may keep an optional `archive/` directory for tickets that have finished. Only a closed ticket may move into it, and it never moves back out. Moving a ticket at close is recommended, not required: a closed ticket left in the project directory, or archived later, is equally valid.
+
 ```
 spile/                                  ← project directory
   README.md                             ← root doc (config + project docs)
   SPILE-0001-spile-ops-skill.md         ← a ticket
   SPILE-0001-spile-ops-skill/           ← optional sidecar for that ticket
   SPILE-0002-spile-authoring-skill.md
+  archive/                              ← optional; closed tickets only
   views/
     spile-view.md                       ← the generated view doc
 ```
@@ -104,7 +107,7 @@ Field notes:
 - **created** — written once at mint time. There is deliberately no `updated` field; git knows.
 - **implementation** — pointers to where execution happens: repo (omit if unambiguous), branch, PR. The PR is the durable reference after merge. Soft convention: branches carry the ticket ID. The tracker may live in the same repo as the code or a separate one; the schema supports both and imposes no default.
 
-There is deliberately no `priority` field. Projects may extend front matter freely as long as core fields keep their meaning.
+There is deliberately no `priority` field — it goes stale immediately and invites bookkeeping-as-work rather than real signal. Backlog ordering and grouping remain a real, unsolved need; see [the changelog](./spile-changelog.md) for the fuller rationale. Projects may extend front matter freely as long as core fields keep their meaning.
 
 ## The spile discriminator
 
@@ -173,23 +176,32 @@ A bug is written as a spec of the corrected state. What the system *should* do b
 ## Lifecycle
 
 ```
-draft → refining → ready → implementing → verifying → closed
+draft → refining → ready → implementing → unverified → verifying → closed
 ```
+
+
+States alternate between two kinds:
+
+- **Static (waiting) states** — `draft`, `ready`, `unverified`, `closed`. Nothing is actively happening; the ticket is waiting for a person or a pipeline to pick it up. Filtering to these answers "what needs attention today."
+- **Active (in-progress) states** — `refining`, `implementing`, `verifying`. Someone or something has explicitly claimed the ticket and is working it right now.
+
+A workflow is not required to enter at `draft` or to use every state. A ticket that is created fully specified may be minted directly into `ready`. Static states in particular may be used or skipped freely — the alternation describes the happy path, not a requirement.
 
 - **draft** — not ready for sharing.
 - **refining** — shared and under active refinement toward pipeline readiness.
-- **ready** — finalized as pipeline input. The `refining → ready` transition is the gate: the human sign-off moment. Everything after it can in principle be autonomous.
+- **ready** — finalized as pipeline input, whether reached via refinement or minted directly. The `refining → ready` transition, or direct creation in `ready`, is the gate: the human sign-off moment. Everything after it can in principle be autonomous.
 - **implementing** — the pipeline is actively driving from the spec.
-- **verifying** — implementation exists; acceptance criteria are being checked. Skippable in fully automated environments. A failed verification drops back to `implementing`, or to `draft`/`refining` if the spec itself was the problem — which is diagnostic gold.
-- **closed** — terminal, with `resolution` explaining why. A closed ticket remains a valid description of intended behavior; a regression is a **new** bug ticket referencing the old one, not a reopened ticket.
+- **unverified** — implementation exists; nobody has claimed verification yet. Reached automatically when implementation finishes, or by a failed verification pass sending the ticket back for another attempt. These two paths mean different things — a fresh ticket versus a retry with history — but the spec does not yet mandate how that difference is recorded; see the changelog.
+- **verifying** — verification has been explicitly claimed and is actively underway. Skippable in fully automated environments that verify as part of `implementing`. A failed pass returns the ticket to `unverified` (try again), `implementing` (the code was wrong), or `draft`/`refining` (the spec was wrong) — whichever the workflow determines.
+- **closed** — terminal, with `resolution` explaining why. A closed ticket remains a valid description of intended behavior; a regression is a **new** bug ticket referencing the old one, not a reopened ticket. A closed ticket may be moved to `archive/` (see *The project directory*).
 
-Natural transition owners: `draft → ready` stages belong to humans; `ready → implementing → verifying` belong to the pipeline; `verifying → closed` belongs to whoever owns acceptance. The state machine is advisory — tooling encourages the happy path, warns on odd transitions, and enforces nothing.
+Natural transition owners: `draft → ready` stages belong to humans; `ready → implementing → unverified` belong to the pipeline; claiming `unverified → verifying` belongs to whoever is about to verify; `verifying → closed` belongs to whoever owns acceptance. The state machine is advisory — tooling encourages the happy path, warns on odd transitions, and enforces nothing.
 
 ## Views
 
 Agents don't need views; they query front matter directly or use MCP verbs. Views exist for humans, and each project gets exactly **one generated view doc** (`views/{project}-view.md`, front matter `spile: view`) with three sections, in priority order:
 
-1. **Needs Attention** — tickets waiting on a person: everything `refining`, everything `verifying`, and everything blocked (with what it's blocked by). This is the view that replaces the standup.
+1. **Needs Attention** — tickets waiting on a person: everything `refining`, everything `unverified`, and everything blocked (with what it's blocked by). This is the view that replaces the standup.
 2. **Board** — open tickets grouped by status, as tables: linked ID, title, type, owner, blocked badge, PR link.
 3. **Recently Closed** — the last 10–15 closed tickets with resolutions. The full archive is git and grep.
 

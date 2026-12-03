@@ -102,7 +102,7 @@ export interface ModelProvider {
 }
 
 /**
- * DH-0009 (tracking/DH-0009-provider-retry-backoff-and-error-taxonomy.md): classifies a
+ * DH-0009 (tracking/archive/DH-0009-provider-retry-backoff-and-error-taxonomy.md): classifies a
  * provider failure so downstream logic (retry, display) can react appropriately instead of
  * treating every SDK failure as one opaque, unclassified error.
  *

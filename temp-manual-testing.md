@@ -8,7 +8,7 @@
 - **The real bug:** Autoscroll should scroll the full distance to put the latest message at the bottom
 - The feature works but undershoots on operator messages; agent messages appear to work correctly
 - **Also affects tool calls:** Tool calls may not be autoscrolling either
-- Related ticket: [DH-0129](tracking/DH-0129-web-transcript-should-auto-scroll-to-bottom-only-when-already-at-the-bottom.md)
+- Related ticket: [DH-0129](tracking/archive/DH-0129-web-transcript-should-auto-scroll-to-bottom-only-when-already-at-the-bottom.md)
 
 ### Issue 2: "Jump to Latest" button doesn't appear after mouse wheel scroll ⚠️
 - When you scroll with the mouse wheel, the "Jump to Latest" button disappears
@@ -38,7 +38,7 @@
 - **Agent successfully resumed and processed them** — the harness came back from the blocking read!
 - However: the script hung waiting for input indefinitely (no explicit EOF or message-count limit)
 - **Implication:** Message queuing infrastructure itself is working, but lacks proper completion signaling
-- Related ticket: [DH-0140](tracking/DH-0140-agent-message-queue.md) — agents need structured incoming-event message queue with proper termination semantics
+- Related ticket: [DH-0140](tracking/archive/DH-0140-agent-message-queue.md) — agents need structured incoming-event message queue with proper termination semantics
 
 ### UX Gaps for Queued Messages ⚠️
 - **Visual feedback missing:** Queued messages should show up in the UI as "queued" (different state from sent)
@@ -115,7 +115,7 @@ Much improved from previous state! Most features work correctly. Main gaps are:
 - **[DH-0125](tracking/DH-0125-tui-add-a-status-row-under-the-input-box-model-progress-git-branch-path.md)** — TUI status row (model, progress, git branch/path) — **requires TUI to work**
 - **[DH-0124](tracking/DH-0124-tui-empty-state-before-first-message-is-misleading-show-app-header-friendlier-prompt.md)** — TUI empty state friendliness — **requires TUI to work**
 - **[DH-0131](tracking/DH-0131-sub-agent-failure-transitions-are-not-recorded-in-the-jsonl-log-as-a-structured-status-change-event.md)** — Sub-agent failure logging — **potentially testable with --web if a sub-agent can be made to fail**
-- **[DH-0140](tracking/DH-0140-agent-message-queue.md)** — Message queue and pending-message UX — **partially validated (queuing works), UX gaps identified**
+- **[DH-0140](tracking/archive/DH-0140-agent-message-queue.md)** — Message queue and pending-message UX — **partially validated (queuing works), UX gaps identified**
 
 ## Automated Testing Results
 

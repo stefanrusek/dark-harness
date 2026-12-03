@@ -821,7 +821,7 @@ describe("validateConfig — rejections", () => {
     ).toThrow(/models\[0\].outputPricePerMToken must be a non-negative number/);
   });
 
-  // DH-0012 (tracking/DH-0012-unbounded-memory-growth-across-harness.md): the `limits`
+  // DH-0012 (tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md): the `limits`
   // config block controlling fixed-count eviction caps.
   test("DH-0012: accepts limits.completedRetention", () => {
     const config = validateConfig(baseConfig({ limits: { completedRetention: 100 } }));
@@ -854,7 +854,7 @@ describe("validateConfig — rejections", () => {
     ).toThrow(/limits has unknown key "maxThings"/);
   });
 
-  // DH-0037 (tracking/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md): the
+  // DH-0037 (tracking/archive/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md): the
   // `logRetention` config block controlling `.dh-logs/` rotation/prune.
   test("DH-0037: accepts logRetention.maxAgeMs and maxTotalBytes", () => {
     const config = validateConfig(

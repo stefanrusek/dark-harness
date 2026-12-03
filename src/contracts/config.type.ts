@@ -42,7 +42,7 @@ export interface ModelConfig {
   contextWindow?: number;
 }
 
-/** DH-0045 (tracking/DH-0045-no-extended-thinking-support.md): opt-in extended thinking for
+/** DH-0045 (tracking/archive/DH-0045-no-extended-thinking-support.md): opt-in extended thinking for
  * a model. Absent = off (no thinking parameter is sent to the provider at all — today's
  * behavior, matching this project's default-off pattern for new capability knobs; see
  * LimitsConfig / LogRetentionConfig). */
@@ -60,7 +60,7 @@ export interface ThinkingConfig {
 export type ProviderType = "anthropic" | "bedrock" | "openai-compatible";
 
 /**
- * DH-0009 (tracking/DH-0009-provider-retry-backoff-and-error-taxonomy.md): per-provider
+ * DH-0009 (tracking/archive/DH-0009-provider-retry-backoff-and-error-taxonomy.md): per-provider
  * retry/backoff tuning. Every field is optional with a sane built-in default (see
  * src/agent/providers/retry.ts) — this exists so an operator can widen/narrow retry behavior
  * per provider (e.g. a flaky local endpoint vs. a production Anthropic/Bedrock account)
@@ -154,7 +154,7 @@ export interface DhOptions {
    */
   maxTurns?: number;
   /**
-   * DH-0013 (tracking/DH-0013-no-cost-turn-time-or-fanout-budgets.md): `maxTurns` above was
+   * DH-0013 (tracking/archive/DH-0013-no-cost-turn-time-or-fanout-budgets.md): `maxTurns` above was
    * the *only* safety valve on a running session — no wall-clock timeout, no cumulative
    * cost/token budget, and no cap on sub-agent fan-out, so a runaway/looping agent could burn
    * arbitrary compute/spend with nothing to stop it. These are all session-wide (root plus
@@ -176,7 +176,7 @@ export interface DhOptions {
 }
 
 /**
- * DH-0012 (tracking/DH-0012-unbounded-memory-growth-across-harness.md): caps on in-memory
+ * DH-0012 (tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md): caps on in-memory
  * structures that would otherwise grow unboundedly across a long/wide-fanout session.
  * Owner-decided policy: fixed-count cap, oldest-evicted-first, applied only to
  * terminal/completed entries — active entries are never evicted regardless of count. Each
@@ -190,7 +190,7 @@ export interface LimitsConfig {
 }
 
 /**
- * DH-0037 (tracking/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md): prunes
+ * DH-0037 (tracking/archive/DH-0037-no-log-rotation-or-run-summary-or-log-analysis-tool.md): prunes
  * old `.dh-logs/<sessionId>/` directories so a long-lived host running many jobs (or one
  * very long/verbose session) doesn't accumulate disk usage indefinitely. Both caps are
  * optional and independent; omitting both — the default, and the value when `dh.json` has
@@ -210,7 +210,7 @@ export interface LogRetentionConfig {
 }
 
 /**
- * DH-0074 (tracking/DH-0074-no-webfetch-websearch-equivalent-tool-for-an-autonomous-coding-agent-to-look-up-docs-or-errors-online.md):
+ * DH-0074 (tracking/archive/DH-0074-no-webfetch-websearch-equivalent-tool-for-an-autonomous-coding-agent-to-look-up-docs-or-errors-online.md):
  * architect design (Fable, 2026-07-16). Presence of `web.fetch` registers the WebFetch tool,
  * presence of `web.search` registers the WebSearch tool — absence means the tool does not
  * exist at all, not registered-but-erroring. Both default off, consistent with the
@@ -258,7 +258,7 @@ export interface WebConfig {
 }
 
 /**
- * DH-0010 Part B (tracking/DH-0010-no-context-window-compaction-or-cache-control.md,
+ * DH-0010 Part B (tracking/archive/DH-0010-no-context-window-compaction-or-cache-control.md,
  * architect design Fable 2026-07-15): top-level opt-in context-window compaction. Absent
  * means disabled — the explicit on/off switch the owner asked for, no always-on background
  * behavior. `enabled: true` requires every configured `models[]` entry to declare

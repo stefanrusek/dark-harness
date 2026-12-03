@@ -2008,7 +2008,7 @@ full — `ProviderStreamCallbacks`/`complete()`'s optional third param
 (`src/agent/providers/types.ts`), the Anthropic adapter's switch to raw `messages.create({
 stream: true })` (D3), the Bedrock adapter's switch to `ConverseStreamCommand` (D4),
 `loop.ts`'s coalescing/fallback/mid-turn-partial-log (D5), and `emittedAny`-gated retry in
-both adapters (D6). Full writeup is in `tracking/DH-0044-no-streaming-partial-output.md`'s
+both adapters (D6). Full writeup is in `tracking/archive/DH-0044-no-streaming-partial-output.md`'s
 Notes section (I put the durable technical detail there rather than duplicating it here,
 since the ticket itself is the natural home for a design-implementation record other
 domains — Mary/Susan/Hedy, still pending — will read next).
@@ -2071,5 +2071,5 @@ remaining gap is pre-existing DH-0038/DH-0050 code, not mine). `bun run e2e` not
 round — no `e2e/` file changed, and the design's own E2E work (mock provider SSE streaming
 support) is explicitly sequenced after this round per D10.
 
-Left `tracking/DH-0044-no-streaming-partial-output.md` at `status: ready` (not closed) —
+Left `tracking/archive/DH-0044-no-streaming-partial-output.md` at `status: ready` (not closed) —
 TUI/Web/E2E rounds still pending per D10's domain table.

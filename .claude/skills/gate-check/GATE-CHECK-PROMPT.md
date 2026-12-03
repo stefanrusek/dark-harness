@@ -89,11 +89,13 @@ average, weight, or round up.
 
 Regardless of verdict (pass or fail — a gate-check run is itself a status-worthy event):
 
-- Transition the ticket to `status: verifying` using spile-ops:
+- Transition the ticket using spile-ops (Spile 0.4.0): `verifying` on a PASS verdict (verification was
+  claimed and completed; acceptance/closing is someone else's call), `unverified` on a FAIL verdict
+  (back to waiting for another attempt):
   ```
-  python3 .claude/skills/spile-ops/scripts/transition.py {{TICKET_ID}} verifying
+  python3 .claude/skills/spile-ops/scripts/transition.py {{TICKET_ID}} verifying   # or: unverified
   ```
-  (If the ticket is already past `verifying` in the lifecycle, spile-ops will only print an
+  (If the ticket is already past that state in the lifecycle, spile-ops will only print an
   advisory warning, not block — let it proceed; do not second-guess the transition per
   spile-ops' own "advisory, not enforced" design.)
 - Append a dated `## Notes` entry to the ticket file recording this run: today's date, the

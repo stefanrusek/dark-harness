@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate tracking/views/dark-harness-view.md from the current state of
 every ticket in tracking/, per SPILE-SPEC.md's "Views" section:
-  1. Needs Attention — refining, verifying, and anything blocked.
+  1. Needs Attention — refining, unverified, and anything blocked.
   2. Board — open (non-closed) tickets grouped by status.
   3. Recently Closed — last 15 closed tickets.
 
@@ -24,6 +24,9 @@ def title_from_body(body):
 
 
 def rel_link(path):
+    # Views live in tracking/views/; archived tickets in tracking/archive/.
+    if os.path.basename(os.path.dirname(path)) == "archive":
+        return "../archive/" + os.path.basename(path)
     return "../" + os.path.basename(path)
 
 
@@ -72,13 +75,13 @@ def build():
     lines.append("## Needs Attention")
     lines.append("")
 
-    needs_attention = [r for r in rows if r["status"] in ("refining", "verifying") or r["blocked_by"]]
+    needs_attention = [r for r in rows if r["status"] in ("refining", "unverified") or r["blocked_by"]]
     if needs_attention:
         lines.append("| ID | Title | Blocked by |")
         lines.append("| --- | --- | --- |")
         for r in needs_attention:
             blocked = "; ".join(r["blocked_by"]) if r["blocked_by"] else (
-                f"status: {r['status']}" if r["status"] in ("refining", "verifying") else ""
+                f"status: {r['status']}" if r["status"] in ("refining", "unverified") else ""
             )
             lines.append(f"| [{r['id']}]({rel_link(r['path'])}) | {r['title']} | {blocked} |")
     else:
@@ -109,6 +112,7 @@ def build():
     lines.append("## Recently Closed")
     lines.append("")
     closed_rows = [r for r in rows if r["status"] == "closed"]
+    closed_rows.sort(key=lambda r: r["id"])  # ID order, regardless of archive location
     closed_rows = closed_rows[-15:]
     closed_rows.reverse()
     if closed_rows:

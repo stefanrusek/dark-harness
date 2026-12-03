@@ -317,7 +317,7 @@ describe("TaskRegistry", () => {
     expect(registry.trySnapshot(id)).toEqual(registry.snapshot(id));
   });
 
-  // DH-0012 (tracking/DH-0012-unbounded-memory-growth-across-harness.md): fixed-count cap on
+  // DH-0012 (tracking/archive/DH-0012-unbounded-memory-growth-across-harness.md): fixed-count cap on
   // terminal/completed tasks (and their read cursors), oldest evicted first — the default cap
   // is 50, but the constructor accepts an explicit override so these tests don't need to spin
   // up 51 tasks.
