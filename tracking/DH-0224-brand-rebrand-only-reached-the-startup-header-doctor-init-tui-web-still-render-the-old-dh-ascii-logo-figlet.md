@@ -2,7 +2,7 @@
 spile: ticket
 id: DH-0224
 type: bug
-status: verifying
+status: unverified
 owner: stefan
 resolution:
 blocked_by: []

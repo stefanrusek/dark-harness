@@ -2,7 +2,7 @@
 spile: ticket
 id: DH-0244
 type: bug
-status: verifying
+status: unverified
 owner: TUI
 resolution:
 blocked_by: []
